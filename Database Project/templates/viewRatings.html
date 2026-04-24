@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>View Ratings</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+    <a href="{{ url_for('staffHome') }}">Back to Home</a>
+
+    <h1>Flight Ratings</h1>
+
+    {% if flight_details %}
+        <table>
+            <tr>
+                <th>Flight</th>
+                <th>Average Rating</th>
+                <th>Individual Ratings</th>
+            </tr>
+            {% for flight in flight_details %}
+            <tr>
+                <td>{{ flight['flight'] }}</td>
+                <td>
+                    {% if flight['average'] %}
+                        {{ flight['average'] }} / 5
+                    {% else %}
+                        No ratings
+                    {% endif %}
+                </td>
+                <td>
+                    {% if flight['ratings_comments'] %}
+                        {% for entry in flight['ratings_comments'] %}
+                            <b>{{ entry['email'] }}</b>: {{ entry['rating'] }}/5
+                            {% if entry['comment'] %} - {{ entry['comment'] }}{% endif %}
+                            <br>
+                        {% endfor %}
+                    {% else %}
+                        None
+                    {% endif %}
+                </td>
+            </tr>
+            {% endfor %}
+        </table>
+    {% else %}
+        <p>No ratings available.</p>
+    {% endif %}
+</body>
+</html>

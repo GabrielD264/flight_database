@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Past Flights</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+    <a href="{{ url_for('customerHome') }}">Home</a> |
+    <a href="{{ url_for('searchFlights') }}">Search Flights</a> |
+    <a href="{{ url_for('customerLogout') }}">Logout</a>
+
+    <h1>Your Past Flights</h1>
+
+    {% with messages = get_flashed_messages(with_categories=true) %}
+    {% if messages %}
+        {% for category, message in messages %}
+        <div class="alert {{ category }}">{{ message }}</div>
+        {% endfor %}
+    {% endif %}
+    {% endwith %}
+
+    {% if flights %}
+        <table>
+            <tr>
+                <th>Airline</th>
+                <th>Flight</th>
+                <th>From</th>
+                <th>To</th>
+                <th>Departure</th>
+                <th>Arrival</th>
+                <th>Status</th>
+                <th>Your Rating</th>
+                <th>Rate This Flight</th>
+            </tr>
+            {% for flight in flights %}
+            <tr>
+                <td>{{ flight['airline_name'] }}</td>
+                <td>{{ flight['flight_number'] }}</td>
+                <td>{{ flight['departure_airport'] }}</td>
+                <td>{{ flight['arrival_airport'] }}</td>
+                <td>{{ flight['departure_date'] }} {{ flight['departure_time'] }}</td>
+                <td>{{ flight['arrival_date'] }} {{ flight['arrival_time'] }}</td>
+                <td>{{ flight['status'] }}</td>
+
+                <!-- Show existing rating if there is one -->
+                <td>
+                    {% if flight['rating'] %}
+                        {{ flight['rating'] }}/5 - {{ flight['comment'] }}
+                    {% else %}
+                        Not rated
+                    {% endif %}
+                </td>
+
+                <!-- Rating form - submits to rateAndComment -->
+                <td>
+                    <form action="{{ url_for('rateAndComment') }}" method="POST">
+                        <input type="hidden" name="airline_name" value="{{ flight['airline_name'] }}">
+                        <input type="hidden" name="flight_number" value="{{ flight['flight_number'] }}">
+                        <input type="hidden" name="departure_datetime" value="{{ flight['departure_datetime'] }}">
+
+                        <select name="rating" required>
+                            <option value="1">1</option>
+                            <option value="2">2</option>
+                            <option value="3">3</option>
+                            <option value="4">4</option>
+                            <option value="5">5</option>
+                        </select>
+                        <input type="text" name="comment" placeholder="Comment">
+                        <button type="submit">Submit</button>
+                    </form>
+                </td>
+            </tr>
+            {% endfor %}
+        </table>
+    {% else %}
+        <p>You don't have any past flights.</p>
+    {% endif %}
+</body>
+</html>

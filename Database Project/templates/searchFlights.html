@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Search Flights</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+    <script src="{{ url_for('static', filename='tripSearch.js') }}"></script>
+</head>
+<body>
+    <a href="{{ url_for('customerHome') }}">Home</a> |
+    <a href="{{ url_for('pastFlights') }}">Past Flights</a> |
+    <a href="{{ url_for('customerLogout') }}">Logout</a>
+
+    <h1>Search for Flights</h1>
+
+    <!-- Same search form as homepage, but results will have purchase buttons -->
+    <form action="{{ url_for('searchFlights') }}" method="POST">
+        <label>From:</label>
+        <select name="source">
+            {% for code in codes %}
+            <option value="{{ code['airport_code'] }}">{{ code['airport_code'] }}</option>
+            {% endfor %}
+        </select>
+
+        <label>To:</label>
+        <select name="destination">
+            {% for code in codes %}
+            <option value="{{ code['airport_code'] }}">{{ code['airport_code'] }}</option>
+            {% endfor %}
+        </select>
+        <br><br>
+
+        <input type="radio" id="one-way" name="tripType" value="one-way" checked>
+        <label for="one-way">One-way</label>
+        <input type="radio" id="round-trip" name="tripType" value="round-trip">
+        <label for="round-trip">Round-trip</label>
+        <br><br>
+
+        <label>Departure Date:</label>
+        <input type="date" name="deptDate" required>
+        <br>
+
+        <div id="returnDate">
+            <label>Return Date:</label>
+            <input type="date" name="retDate">
+        </div>
+        <br>
+
+        <button type="submit">Search</button>
+    </form>
+</body>
+</html>

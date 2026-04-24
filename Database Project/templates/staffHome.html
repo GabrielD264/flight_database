@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Staff Home</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+    <a href="{{ url_for('staffLogout') }}">Logout</a>
+
+    <h1>Welcome {{ name }}!</h1>
+
+    {% with messages = get_flashed_messages(with_categories=true) %}
+    {% if messages %}
+        {% for category, message in messages %}
+        <div class="alert {{ category }}">{{ message }}</div>
+        {% endfor %}
+    {% endif %}
+    {% endwith %}
+
+    <!-- Quick links to all staff features -->
+    <h2>Actions</h2>
+    <a href="{{ url_for('staffViewFlights') }}">View All Flights</a> |
+    <a href="{{ url_for('createFlight') }}">Create Flight</a> |
+    <a href="{{ url_for('changeFlightStatus') }}">Change Flight Status</a> |
+    <a href="{{ url_for('addAirplane') }}">Add Airplane</a> |
+    <a href="{{ url_for('viewRatings') }}">View Ratings</a> |
+    <a href="{{ url_for('viewReports') }}">View Reports</a>
+
+    <!-- Flights in the next 30 days for this airline -->
+    <h2>Flights in the next 30 days ({{ airline }})</h2>
+
+    <table>
+        <tr>
+            <th>Flight</th>
+            <th>From</th>
+            <th>To</th>
+            <th>Departure</th>
+            <th>Arrival</th>
+            <th>Status</th>
+        </tr>
+        {% for flight in flights %}
+        <tr>
+            <td>{{ flight['flight_number'] }}</td>
+            <td>{{ flight['departure_airport'] }}</td>
+            <td>{{ flight['arrival_airport'] }}</td>
+            <td>{{ flight['departure_datetime'] }}</td>
+            <td>{{ flight['arrival_datetime'] }}</td>
+            <td>{{ flight['status'] }}</td>
+        </tr>
+        {% endfor %}
+    </table>
+</body>
+</html>

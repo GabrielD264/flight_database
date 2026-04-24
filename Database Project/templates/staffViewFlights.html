@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>View Flights</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+    <a href="{{ url_for('staffHome') }}">Back to Home</a>
+
+    <h1>View Flights</h1>
+
+    <!-- Filter form - all fields are optional -->
+    <h2>Filter</h2>
+    <form action="{{ url_for('staffViewFlights') }}" method="POST">
+        <label>From Date:</label>
+        <input type="date" name="start_date">
+        <label>To Date:</label>
+        <input type="date" name="end_date"><br>
+
+        <label>Departure Airport:</label>
+        <select name="source">
+            <option value="">-- Any --</option>
+            {% for code in codes %}
+            <option value="{{ code['airport_code'] }}">{{ code['airport_code'] }}</option>
+            {% endfor %}
+        </select>
+
+        <label>Arrival Airport:</label>
+        <select name="destination">
+            <option value="">-- Any --</option>
+            {% for code in codes %}
+            <option value="{{ code['airport_code'] }}">{{ code['airport_code'] }}</option>
+            {% endfor %}
+        </select>
+
+        <button type="submit">Filter</button>
+    </form>
+
+    <!-- Flight table with customers shown inline -->
+    <table>
+        <tr>
+            <th>Flight</th>
+            <th>From</th>
+            <th>To</th>
+            <th>Departure</th>
+            <th>Arrival</th>
+            <th>Price</th>
+            <th>Status</th>
+            <th>Customers</th>
+        </tr>
+        {% for flight in flights %}
+        <tr>
+            <td>{{ flight['flight_number'] }}</td>
+            <td>{{ flight['departure_airport'] }}</td>
+            <td>{{ flight['arrival_airport'] }}</td>
+            <td>{{ flight['departure_datetime'] }}</td>
+            <td>{{ flight['arrival_datetime'] }}</td>
+            <td>${{ flight['base_price'] }}</td>
+            <td>{{ flight['status'] }}</td>
+            <td>
+                <!-- Each flight has its customers attached by app.py -->
+                {% if flight['customers'] %}
+                    {% for c in flight['customers'] %}
+                        {{ c['name'] }} ({{ c['email'] }})<br>
+                    {% endfor %}
+                {% else %}
+                    No customers
+                {% endif %}
+            </td>
+        </tr>
+        {% endfor %}
+    </table>
+</body>
+</html>

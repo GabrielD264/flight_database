@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Search Results</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+    <a href="{{ url_for('customerHome') }}">Home</a> |
+    <a href="{{ url_for('searchFlights') }}">Search Again</a> |
+    <a href="{{ url_for('customerLogout') }}">Logout</a>
+
+    <h1>Available Flights</h1>
+
+    {% if leaving %}
+        <h2>Departing Flights</h2>
+        <table>
+            <tr>
+                <th>Airline</th>
+                <th>Flight</th>
+                <th>From</th>
+                <th>To</th>
+                <th>Departure</th>
+                <th>Arrival</th>
+                <th>Price</th>
+                <th>Status</th>
+                <th>Action</th>
+            </tr>
+            {% for flight in leaving %}
+            <tr>
+                <td>{{ flight['airline_name'] }}</td>
+                <td>{{ flight['flight_number'] }}</td>
+                <td>{{ flight['departure_airport'] }}</td>
+                <td>{{ flight['arrival_airport'] }}</td>
+                <td>{{ flight['departure_date'] }} {{ flight['departure_time'] }}</td>
+                <td>{{ flight['arrival_date'] }} {{ flight['arrival_time'] }}</td>
+                <td>${{ flight['base_price'] }}</td>
+                <td>{{ flight['status'] }}</td>
+                <td>
+                    <!-- Purchase button - sends flight info to the purchase page -->
+                    <form action="{{ url_for('purchaseTicket') }}" method="POST">
+                        <input type="hidden" name="airline_name" value="{{ flight['airline_name'] }}">
+                        <input type="hidden" name="flight_number" value="{{ flight['flight_number'] }}">
+                        <input type="hidden" name="departure_datetime" value="{{ flight['departure_datetime'] }}">
+                        <input type="hidden" name="price" value="{{ flight['base_price'] }}">
+                        <button type="submit">Purchase</button>
+                    </form>
+                </td>
+            </tr>
+            {% endfor %}
+        </table>
+
+        {% if trip_type == 'round-trip' and returning %}
+            <h2>Return Flights</h2>
+            <table>
+                <tr>
+                    <th>Airline</th>
+                    <th>Flight</th>
+                    <th>From</th>
+                    <th>To</th>
+                    <th>Departure</th>
+                    <th>Arrival</th>
+                    <th>Price</th>
+                    <th>Status</th>
+                    <th>Action</th>
+                </tr>
+                {% for flight in returning %}
+                <tr>
+                    <td>{{ flight['airline_name'] }}</td>
+                    <td>{{ flight['flight_number'] }}</td>
+                    <td>{{ flight['departure_airport'] }}</td>
+                    <td>{{ flight['arrival_airport'] }}</td>
+                    <td>{{ flight['departure_date'] }} {{ flight['departure_time'] }}</td>
+                    <td>{{ flight['arrival_date'] }} {{ flight['arrival_time'] }}</td>
+                    <td>${{ flight['base_price'] }}</td>
+                    <td>{{ flight['status'] }}</td>
+                    <td>
+                        <form action="{{ url_for('purchaseTicket') }}" method="POST">
+                            <input type="hidden" name="airline_name" value="{{ flight['airline_name'] }}">
+                            <input type="hidden" name="flight_number" value="{{ flight['flight_number'] }}">
+                            <input type="hidden" name="departure_datetime" value="{{ flight['departure_datetime'] }}">
+                            <input type="hidden" name="price" value="{{ flight['base_price'] }}">
+                            <button type="submit">Purchase</button>
+                        </form>
+                    </td>
+                </tr>
+                {% endfor %}
+            </table>
+        {% endif %}
+
+    {% else %}
+        <p>No flights found.</p>
+    {% endif %}
+</body>
+</html>

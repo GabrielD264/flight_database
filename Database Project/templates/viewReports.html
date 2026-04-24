@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>View Reports</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+    <a href="{{ url_for('staffHome') }}">Back to Home</a>
+
+    <h1>Revenue &amp; Reports</h1>
+
+    <!-- Revenue summary -->
+    <h2>Last Month Revenue: ${{ revenue_month }}</h2>
+    <h2>Last Year Revenue: ${{ revenue_year }}</h2>
+
+    <!-- Monthly ticket sales for the last year -->
+    <h2>Monthly Tickets Sold (Last Year)</h2>
+    {% if monthly_data %}
+        <table>
+            <tr>
+                <th>Month</th>
+                <th>Tickets Sold</th>
+            </tr>
+            {% for row in monthly_data %}
+            <tr>
+                <td>{{ row['month'] }}</td>
+                <td>{{ row['tickets_sold'] }}</td>
+            </tr>
+            {% endfor %}
+        </table>
+    {% else %}
+        <p>No data.</p>
+    {% endif %}
+
+    <hr>
+
+    <!-- Custom date range form -->
+    <h2>Custom Date Range</h2>
+    <form action="{{ url_for('viewReports') }}" method="POST">
+        <label>From:</label>
+        <input type="date" name="start_date" {% if start_date %}value="{{ start_date }}"{% endif %}>
+        <label>To:</label>
+        <input type="date" name="end_date" {% if end_date %}value="{{ end_date }}"{% endif %}>
+        <button type="submit">View</button>
+    </form>
+
+    <!-- Show custom range results if the form was submitted -->
+    {% if range_revenue is not none %}
+        <h2>Revenue from {{ start_date }} to {{ end_date }}: ${{ range_revenue }}</h2>
+
+        {% if range_monthly %}
+            <table>
+                <tr>
+                    <th>Month</th>
+                    <th>Tickets Sold</th>
+                </tr>
+                {% for row in range_monthly %}
+                <tr>
+                    <td>{{ row['month'] }}</td>
+                    <td>{{ row['tickets_sold'] }}</td>
+                </tr>
+                {% endfor %}
+            </table>
+        {% endif %}
+    {% endif %}
+</body>
+</html>

@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Staff Registration</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+    <script>
+        // Adds another phone number input field when clicked
+        function addPhoneField() {
+            var container = document.getElementById('phone-container');
+            var input = document.createElement('input');
+            input.type = 'text';
+            input.name = 'phone_numbers[]';
+            input.placeholder = 'Phone Number';
+            container.appendChild(document.createElement('br'));
+            container.appendChild(input);
+        }
+    </script>
+</head>
+<body>
+    <a href="{{ url_for('homepage') }}">Back to Home</a>
+
+    <h1>Staff Registration</h1>
+
+    {% with messages = get_flashed_messages(with_categories=true) %}
+    {% if messages %}
+        {% for category, message in messages %}
+        <div class="alert {{ category }}">{{ message }}</div>
+        {% endfor %}
+    {% endif %}
+    {% endwith %}
+
+    <!-- All fields match the Airline_Staff table columns -->
+    <form action="{{ url_for('staffRegister') }}" method="POST">
+        <label>Username:</label>
+        <input type="text" name="username" required><br>
+        <label>Password:</label>
+        <input type="password" name="password" required><br>
+        <label>First Name:</label>
+        <input type="text" name="first_name" required><br>
+        <label>Last Name:</label>
+        <input type="text" name="last_name" required><br>
+        <label>Date of Birth:</label>
+        <input type="date" name="date_of_birth"><br>
+        <label>Email:</label>
+        <input type="text" name="email"><br>
+        <label>Airline Name:</label>
+        <input type="text" name="airline_name" required><br>
+
+        <!-- Phone numbers go into Airline_Staff_Phone table -->
+        <label>Phone Number:</label>
+        <div id="phone-container">
+            <input type="text" name="phone_numbers[]" placeholder="Phone Number"><br>
+        </div>
+        <button type="button" onclick="addPhoneField()">Add Another Phone</button><br><br>
+
+        <button type="submit">Register</button>
+    </form>
+
+    {% if error %}
+    <p class="error">{{ error }}</p>
+    {% endif %}
+</body>
+</html>

@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Change Flight Status</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+    <script>
+        // When the dropdown changes, update the hidden fields
+        // so the server knows which flight to update
+        function updateHidden() {
+            var sel = document.getElementById('flight_select');
+            var parts = sel.value.split('|||');
+            document.getElementById('fn_hidden').value = parts[0];
+            document.getElementById('dep_hidden').value = parts[1];
+        }
+    </script>
+</head>
+<body>
+    <a href="{{ url_for('staffHome') }}">Back to Home</a>
+
+    <h1>Change Flight Status</h1>
+
+    {% with messages = get_flashed_messages(with_categories=true) %}
+    {% if messages %}
+        {% for category, message in messages %}
+        <div class="alert {{ category }}">{{ message }}</div>
+        {% endfor %}
+    {% endif %}
+    {% endwith %}
+
+    <form action="{{ url_for('changeFlightStatus') }}" method="POST">
+
+        <!-- Dropdown shows all flights - value contains flight_number and departure_datetime
+             separated by ||| so the JS can split them into two hidden fields -->
+        <label>Select Flight:</label>
+        <select id="flight_select" onchange="updateHidden()" required>
+            {% for flight in flights %}
+            <option value="{{ flight['flight_number'] }}|||{{ flight['departure_datetime'] }}">
+                {{ flight['flight_number'] }} | {{ flight['departure_datetime'] }} | Currently: {{ flight['status'] }}
+            </option>
+            {% endfor %}
+        </select><br>
+
+        <!-- Hidden fields that actually get sent to the server -->
+        <input type="hidden" name="flight_number" id="fn_hidden"
+               value="{% if flights %}{{ flights[0]['flight_number'] }}{% endif %}">
+        <input type="hidden" name="departure_datetime" id="dep_hidden"
+               value="{% if flights %}{{ flights[0]['departure_datetime'] }}{% endif %}">
+
+        <label>New Status:</label>
+        <select name="status" required>
+            <option value="on-time">On-time</option>
+            <option value="delayed">Delayed</option>
+        </select><br><br>
+
+        <button type="submit">Update Status</button>
+    </form>
+</body>
+</html>

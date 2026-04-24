@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Customer Registration</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+    <a href="{{ url_for('homepage') }}">Back to Home</a>
+
+    <h1>Customer Registration</h1>
+
+    <!-- All fields match the Customer table columns -->
+    <form action="{{ url_for('customerRegister') }}" method="POST">
+        <label>Email:</label>
+        <input type="text" name="email" required><br>
+        <label>Password:</label>
+        <input type="password" name="password" required><br>
+        <label>Full Name:</label>
+        <input type="text" name="name" required><br>
+        <label>Building Number:</label>
+        <input type="text" name="building_number"><br>
+        <label>Street:</label>
+        <input type="text" name="street"><br>
+        <label>City:</label>
+        <input type="text" name="city"><br>
+        <label>State:</label>
+        <input type="text" name="state"><br>
+        <label>Phone Number:</label>
+        <input type="text" name="phone_number"><br>
+        <label>Passport Number:</label>
+        <input type="text" name="passport_number"><br>
+        <label>Passport Expiration:</label>
+        <input type="date" name="passport_expiration"><br>
+        <label>Passport Country:</label>
+        <input type="text" name="passport_country"><br>
+        <label>Date of Birth:</label>
+        <input type="date" name="date_of_birth"><br><br>
+        <button type="submit">Register</button>
+    </form>
+
+    {% if error %}
+    <p class="error">{{ error }}</p>
+    {% endif %}
+</body>
+</html>

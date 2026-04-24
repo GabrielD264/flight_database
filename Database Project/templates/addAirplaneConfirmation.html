@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Airplane Added</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+    <a href="{{ url_for('staffHome') }}">Back to Home</a>
+
+    {% with messages = get_flashed_messages(with_categories=true) %}
+    {% if messages %}
+        {% for category, message in messages %}
+        <div class="alert {{ category }}">{{ message }}</div>
+        {% endfor %}
+    {% endif %}
+    {% endwith %}
+
+    <!-- After adding an airplane, show all airplanes for this airline -->
+    <h1>All Airplanes for {{ airline }}</h1>
+
+    <table>
+        <tr>
+            <th>Airplane ID</th>
+            <th>Seats</th>
+            <th>Manufacturer</th>
+            <th>Manufacturing Date</th>
+        </tr>
+        {% for airplane in airplanes %}
+        <tr>
+            <td>{{ airplane['airplane_id'] }}</td>
+            <td>{{ airplane['num_seats'] }}</td>
+            <td>{{ airplane['manufacturing_company'] }}</td>
+            <td>{{ airplane['manufacturing_date'] }}</td>
+        </tr>
+        {% endfor %}
+    </table>
+
+    <br>
+    <a href="{{ url_for('addAirplane') }}">Add another airplane</a>
+</body>
+</html>

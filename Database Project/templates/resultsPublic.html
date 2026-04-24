@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Search Results</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+    <a href="{{ url_for('login') }}">Login</a> |
+    <a href="{{ url_for('homepage') }}">Back</a>
+
+    <h1>Available Flights</h1>
+
+    <!-- Show results if flights were found -->
+    {% if leaving %}
+        <table>
+            <tr>
+                <th>Airline</th>
+                <th>Flight</th>
+                <th>From</th>
+                <th>To</th>
+                <th>Departure</th>
+                <th>Arrival</th>
+                <th>Price</th>
+                <th>Status</th>
+            </tr>
+            {% for flight in leaving %}
+            <tr>
+                <td>{{ flight['airline_name'] }}</td>
+                <td>{{ flight['flight_number'] }}</td>
+                <td>{{ flight['departure_airport'] }}</td>
+                <td>{{ flight['arrival_airport'] }}</td>
+                <td>{{ flight['departure_date'] }} {{ flight['departure_time'] }}</td>
+                <td>{{ flight['arrival_date'] }} {{ flight['arrival_time'] }}</td>
+                <td>${{ flight['base_price'] }}</td>
+                <td>{{ flight['status'] }}</td>
+            </tr>
+            {% endfor %}
+        </table>
+
+        <!-- If round-trip, show return flights too -->
+        {% if trip_type == 'round-trip' and returning %}
+            <h2>Return Flights</h2>
+            <table>
+                <tr>
+                    <th>Airline</th>
+                    <th>Flight</th>
+                    <th>From</th>
+                    <th>To</th>
+                    <th>Departure</th>
+                    <th>Arrival</th>
+                    <th>Price</th>
+                    <th>Status</th>
+                </tr>
+                {% for flight in returning %}
+                <tr>
+                    <td>{{ flight['airline_name'] }}</td>
+                    <td>{{ flight['flight_number'] }}</td>
+                    <td>{{ flight['departure_airport'] }}</td>
+                    <td>{{ flight['arrival_airport'] }}</td>
+                    <td>{{ flight['departure_date'] }} {{ flight['departure_time'] }}</td>
+                    <td>{{ flight['arrival_date'] }} {{ flight['arrival_time'] }}</td>
+                    <td>${{ flight['base_price'] }}</td>
+                    <td>{{ flight['status'] }}</td>
+                </tr>
+                {% endfor %}
+            </table>
+        {% endif %}
+
+    {% else %}
+        <p>No flights found.</p>
+    {% endif %}
+
+    <!-- Not logged in, so no purchase buttons - just viewing -->
+    <p>Please <a href="{{ url_for('login') }}">log in</a> to purchase tickets.</p>
+</body>
+</html>

@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Create Flight</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+    <a href="{{ url_for('staffHome') }}">Back to Home</a>
+
+    <h1>Create a New Flight</h1>
+    <p>Airline: <b>{{ airline }}</b></p>
+
+    {% with messages = get_flashed_messages(with_categories=true) %}
+    {% if messages %}
+        {% for category, message in messages %}
+        <div class="alert {{ category }}">{{ message }}</div>
+        {% endfor %}
+    {% endif %}
+    {% endwith %}
+
+    <!-- airline_name is not in the form - it comes from the session -->
+    <form action="{{ url_for('createFlight') }}" method="POST">
+        <label>Flight Number:</label>
+        <input type="text" name="flight_number" placeholder="e.g. JB301" required><br>
+        <label>Departure Airport:</label>
+        <input type="text" name="departure_airport" placeholder="e.g. JFK" required><br>
+        <label>Arrival Airport:</label>
+        <input type="text" name="arrival_airport" placeholder="e.g. LAX" required><br>
+        <label>Departure Date/Time:</label>
+        <input type="datetime-local" name="departure_datetime" required><br>
+        <label>Arrival Date/Time:</label>
+        <input type="datetime-local" name="arrival_datetime" required><br>
+        <label>Base Price ($):</label>
+        <input type="text" name="base_price" placeholder="e.g. 350.00" required><br>
+        <label>Airplane ID:</label>
+        <input type="number" name="airplane_id" required><br>
+        <label>Status:</label>
+        <select name="status" required>
+            <option value="on-time">On-time</option>
+            <option value="delayed">Delayed</option>
+        </select><br><br>
+        <button type="submit">Create Flight</button>
+    </form>
+
+    {% if error %}
+    <p class="error">{{ error }}</p>
+    {% endif %}
+</body>
+</html>

@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Customer Home</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+    <!-- Customer navigation -->
+    <a href="{{ url_for('searchFlights') }}">Search Flights</a> |
+    <a href="{{ url_for('pastFlights') }}">Past Flights</a> |
+    <a href="{{ url_for('customerLogout') }}">Logout</a>
+
+    <h1>Welcome {{ name }}!</h1>
+
+    <!-- Flash messages (like "Ticket purchased!" or "Ticket cancelled.") -->
+    {% with messages = get_flashed_messages(with_categories=true) %}
+    {% if messages %}
+        {% for category, message in messages %}
+        <div class="alert {{ category }}">{{ message }}</div>
+        {% endfor %}
+    {% endif %}
+    {% endwith %}
+
+    <h2>Your Upcoming Flights</h2>
+
+    {% if flights %}
+        <table>
+            <tr>
+                <th>Airline</th>
+                <th>Flight</th>
+                <th>From</th>
+                <th>To</th>
+                <th>Departure</th>
+                <th>Arrival</th>
+                <th>Price</th>
+                <th>Status</th>
+                <th>Action</th>
+            </tr>
+            {% for flight in flights %}
+            <tr>
+                <td>{{ flight['airline_name'] }}</td>
+                <td>{{ flight['flight_number'] }}</td>
+                <td>{{ flight['departure_airport'] }}</td>
+                <td>{{ flight['arrival_airport'] }}</td>
+                <td>{{ flight['departure_date'] }} {{ flight['departure_time'] }}</td>
+                <td>{{ flight['arrival_date'] }} {{ flight['arrival_time'] }}</td>
+                <td>${{ flight['base_price'] }}</td>
+                <td>{{ flight['status'] }}</td>
+                <td>
+                    <!-- Cancel button - hidden fields tell the server which ticket to delete -->
+                    <form action="{{ url_for('cancelTicket') }}" method="POST">
+                        <input type="hidden" name="airline_name" value="{{ flight['airline_name'] }}">
+                        <input type="hidden" name="flight_number" value="{{ flight['flight_number'] }}">
+                        <input type="hidden" name="departure_datetime" value="{{ flight['departure_datetime'] }}">
+                        <button type="submit">Cancel</button>
+                    </form>
+                </td>
+            </tr>
+            {% endfor %}
+        </table>
+    {% else %}
+        <p>You don't have any upcoming flights.</p>
+    {% endif %}
+</body>
+</html>

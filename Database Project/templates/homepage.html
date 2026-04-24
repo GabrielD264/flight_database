@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Air Ticket Reservation</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+    <script src="{{ url_for('static', filename='tripSearch.js') }}"></script>
+</head>
+<body>
+    <!-- Navigation links for users who are not logged in -->
+    <a href="{{ url_for('login') }}">Login</a> |
+    <a href="{{ url_for('customerRegister') }}">Customer Registration</a> |
+    <a href="{{ url_for('staffRegister') }}">Staff Registration</a>
+
+    <h1>Welcome!</h1>
+    <h2>Search for Flights</h2>
+
+    <!-- Flight search form - submits back to this same page -->
+    <form action="{{ url_for('homepage') }}" method="POST">
+
+        <!-- Airport dropdowns - populated from database -->
+        <label>From:</label>
+        <select name="source">
+            {% for code in codes %}
+            <option value="{{ code['airport_code'] }}">{{ code['airport_code'] }}</option>
+            {% endfor %}
+        </select>
+
+        <label>To:</label>
+        <select name="destination">
+            {% for code in codes %}
+            <option value="{{ code['airport_code'] }}">{{ code['airport_code'] }}</option>
+            {% endfor %}
+        </select>
+        <br><br>
+
+        <!-- Trip type - the JS file shows/hides the return date based on this -->
+        <input type="radio" id="one-way" name="tripType" value="one-way" checked>
+        <label for="one-way">One-way</label>
+        <input type="radio" id="round-trip" name="tripType" value="round-trip">
+        <label for="round-trip">Round-trip</label>
+        <br><br>
+
+        <label>Departure Date:</label>
+        <input type="date" name="deptDate" required>
+        <br>
+
+        <!-- This div is hidden by default, shown when round-trip is selected -->
+        <div id="returnDate">
+            <label>Return Date:</label>
+            <input type="date" name="retDate">
+        </div>
+        <br>
+
+        <button type="submit">Search</button>
+    </form>
+</body>
+</html>

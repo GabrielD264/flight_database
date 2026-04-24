@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Add Airplane</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+    <a href="{{ url_for('staffHome') }}">Back to Home</a>
+
+    <h1>Add a New Airplane</h1>
+    <p>Airline: <b>{{ airline }}</b></p>
+
+    {% with messages = get_flashed_messages(with_categories=true) %}
+    {% if messages %}
+        {% for category, message in messages %}
+        <div class="alert {{ category }}">{{ message }}</div>
+        {% endfor %}
+    {% endif %}
+    {% endwith %}
+
+    <form action="{{ url_for('addAirplane') }}" method="POST">
+        <label>Airplane ID:</label>
+        <input type="number" name="airplane_id" required><br>
+        <label>Number of Seats:</label>
+        <input type="number" name="num_seats" required><br>
+        <label>Manufacturer:</label>
+        <input type="text" name="manufacturing_company" placeholder="e.g. Boeing" required><br>
+        <label>Manufacturing Date:</label>
+        <input type="date" name="manufacturing_date" required><br><br>
+        <button type="submit">Add Airplane</button>
+    </form>
+
+    {% if error %}
+    <p class="error">{{ error }}</p>
+    {% endif %}
+</body>
+</html>

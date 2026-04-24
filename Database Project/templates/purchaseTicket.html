@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Purchase Ticket</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+    <a href="{{ url_for('customerHome') }}">Home</a> |
+    <a href="{{ url_for('searchFlights') }}">Search Flights</a> |
+    <a href="{{ url_for('customerLogout') }}">Logout</a>
+
+    <h1>Purchase Ticket</h1>
+
+    <!-- Show which flight the user is buying -->
+    <p>Flight: <b>{{ flight_number }}</b> | Departure: <b>{{ departure_datetime }}</b> | Price: <b>${{ price }}</b></p>
+
+    <!-- Payment form - submits to confirmPurchase -->
+    <form action="{{ url_for('confirmPurchase') }}" method="POST">
+
+        <!-- Hidden fields carry over the flight info from the previous page -->
+        <input type="hidden" name="airline_name" value="{{ airline_name }}">
+        <input type="hidden" name="flight_number" value="{{ flight_number }}">
+        <input type="hidden" name="departure_datetime" value="{{ departure_datetime }}">
+
+        <label>Card Type:</label>
+        <select name="card_type" required>
+            <option value="credit">Credit</option>
+            <option value="debit">Debit</option>
+        </select><br>
+
+        <label>Card Number:</label>
+        <input type="text" name="card_number" required><br>
+
+        <label>Name on Card:</label>
+        <input type="text" name="card_name" required><br>
+
+        <label>Expiration Date:</label>
+        <input type="date" name="card_exp_date" required><br><br>
+
+        <button type="submit">Confirm Purchase</button>
+    </form>
+</body>
+</html>

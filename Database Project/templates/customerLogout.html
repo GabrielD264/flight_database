@@ -1,0 +1,19 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Logout</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+    <a href="{{ url_for('customerHome') }}">Home</a>
+
+    <h1>Logout</h1>
+    <p>Are you sure you want to logout?</p>
+
+    <!-- Both buttons submit to the same route, but with different values -->
+    <form action="{{ url_for('customerLogout') }}" method="POST">
+        <button type="submit" name="action" value="logout">Yes</button>
+        <button type="submit" name="action" value="stay">No</button>
+    </form>
+</body>
+</html>
